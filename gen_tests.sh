@@ -23,7 +23,7 @@ trap 'rm -f "$GEN_BIN" "$BRUTE_BIN"' EXIT
 for i in $(seq 1 "$NUM_TESTS"); do
     infile="$TESTS_DIR/$i.in"
     outfile="$TESTS_DIR/$i.out"
-    "$GEN_BIN" "$i" > "$infile"
+    echo "$i" | "$GEN_BIN" > "$infile"
     "$BRUTE_BIN" < "$infile" > "$outfile"
 
     echo "Generated $i.in / $i.out"
